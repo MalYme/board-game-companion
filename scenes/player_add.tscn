@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://3l60u7tkym7w"]
 
 [ext_resource type="Script" uid="uid://ksvkiws23206" path="res://script/manage_player/player_add.gd" id="1_ejvjj"]
+[ext_resource type="Texture2D" uid="uid://bwibwu3olsmit" path="res://assets/player_face/1.png" id="2_pm71n"]
+[ext_resource type="Script" uid="uid://cw3w0xpg7tqfd" path="res://script/manage_player/player_face_add_change.gd" id="3_eoncr"]
+[ext_resource type="Texture2D" uid="uid://de37g3d3pgdxc" path="res://assets/GUI/left_arrow.png" id="3_rnj8t"]
+[ext_resource type="Texture2D" uid="uid://bue86meip463e" path="res://assets/GUI/right_arrow.png" id="4_eoncr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ejvjj"]
+font_size = 56
+font_color = Color(0.19020897, 0.42020655, 0.17946473, 1)
 
 [node name="PlayerAdd" type="Control" unique_id=82060714]
 layout_mode = 3
@@ -21,19 +29,96 @@ grow_vertical = 2
 color = Color(0.6041748, 0.47485644, 0.2360473, 1)
 
 [node name="TextEdit" type="TextEdit" parent="." unique_id=1576414853 groups=["player_name_input"]]
-layout_mode = 0
-offset_left = 387.0
-offset_top = 250.0
-offset_right = 727.0
-offset_bottom = 289.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.712
+anchor_right = 0.5
+anchor_bottom = 0.712
+offset_left = -170.0
+offset_top = -19.5
+offset_right = 170.0
+offset_bottom = 19.5
+grow_horizontal = 2
+grow_vertical = 2
 placeholder_text = "Player Name"
 
 [node name="AddPlayerButton" type="Button" parent="." unique_id=1982857864]
-layout_mode = 0
-offset_left = 507.0
-offset_top = 325.0
-offset_right = 611.0
-offset_bottom = 356.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.909
+anchor_top = 0.5
+anchor_right = 0.909
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
 text = "ADD PLAYER"
 
+[node name="Title" type="Label" parent="." unique_id=745841819]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.076
+anchor_right = 0.5
+anchor_bottom = 0.076
+offset_left = -265.5
+offset_right = 265.5
+offset_bottom = 77.0
+grow_horizontal = 2
+text = "ADD A NEW PLAYER"
+label_settings = SubResource("LabelSettings_ejvjj")
+
+[node name="PlayerFace" type="TextureRect" parent="." unique_id=105608805 groups=["PlayerFace"]]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.26
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pm71n")
+script = ExtResource("3_eoncr")
+
+[node name="LeftArrow" type="TextureButton" parent="." unique_id=935235414]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.374
+anchor_top = 0.591
+anchor_right = 0.374
+anchor_bottom = 0.591
+offset_left = -27.0
+offset_top = -50.0
+offset_right = 173.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3_rnj8t")
+
+[node name="RightArrow" type="TextureButton" parent="." unique_id=1428146737]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.581
+anchor_top = 0.591
+anchor_right = 0.581
+anchor_bottom = 0.591
+offset_left = -27.0
+offset_top = -50.0
+offset_right = 173.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_eoncr")
+
 [connection signal="pressed" from="AddPlayerButton" to="." method="_on_add_player_button_pressed"]
+[connection signal="pressed" from="LeftArrow" to="PlayerFace" method="_on_left_arrow_pressed"]
+[connection signal="pressed" from="RightArrow" to="PlayerFace" method="_on_right_arrow_pressed"]

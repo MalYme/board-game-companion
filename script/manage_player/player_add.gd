@@ -15,7 +15,10 @@ func _process(_delta: float) -> void:
 func _on_add_player_button_pressed() -> void:
 	var player_name_input : TextEdit = get_tree().get_first_node_in_group("player_name_input")
 	var player_name : String = player_name_input.text.strip_edges()
-	
-	player_name_input.text = ""
-	PlayersSaveManager.add_new_player(player_name)
-	print(PlayersSaveManager.get_all_existent_players())
+	if player_name != "":	
+		player_name_input.text = ""
+		var face : int = get_tree().get_first_node_in_group("PlayerFace").current_face
+		PlayersSaveManager.add_new_player(player_name,face)
+		print(PlayersSaveManager.get_all_existent_players())
+		PlayersSaveManager.save_players_list()
+		

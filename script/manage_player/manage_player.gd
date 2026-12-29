@@ -12,9 +12,7 @@ func _process(_delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
-	print("test")
-	PlayersSaveManager.add_new_player("MalYme")
-	PlayersSaveManager.add_new_player("Host")
+	pass
 
 
 func _on_button_pressed2() -> void:
