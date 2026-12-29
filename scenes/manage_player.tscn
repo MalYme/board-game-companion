@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://d0o3w8fe442je"]
+
+[ext_resource type="Script" uid="uid://bwddj7fax0mww" path="res://script/manage_player/manage_player.gd" id="1_4kwjo"]
+[ext_resource type="Texture2D" uid="uid://dyssv5tvepl3t" path="res://icon.svg" id="2_0v25n"]
+
+[node name="ManagePlayer" type="Control" unique_id=460193429]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4kwjo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1461800504]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.43881813, 0.26103783, 0.25184983, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2085175451]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.681
+anchor_top = 0.5
+anchor_right = 0.681
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0v25n")
+
+[node name="Button" type="Button" parent="TextureRect" unique_id=806922143]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -68.0
+offset_right = 68.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("2_0v25n")
+
+[node name="Button" type="Button" parent="." unique_id=1712830507]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -68.0
+offset_right = 68.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("2_0v25n")
+
+[connection signal="pressed" from="TextureRect/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed2"]

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://3l60u7tkym7w"]
+
+[ext_resource type="Script" uid="uid://ksvkiws23206" path="res://script/manage_player/player_add.gd" id="1_ejvjj"]
+
+[node name="PlayerAdd" type="Control" unique_id=82060714]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ejvjj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1441320644]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.6041748, 0.47485644, 0.2360473, 1)
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=1576414853 groups=["player_name_input"]]
+layout_mode = 0
+offset_left = 387.0
+offset_top = 250.0
+offset_right = 727.0
+offset_bottom = 289.0
+placeholder_text = "Player Name"
+
+[node name="AddPlayerButton" type="Button" parent="." unique_id=1982857864]
+layout_mode = 0
+offset_left = 507.0
+offset_top = 325.0
+offset_right = 611.0
+offset_bottom = 356.0
+text = "ADD PLAYER"
+
+[connection signal="pressed" from="AddPlayerButton" to="." method="_on_add_player_button_pressed"]
